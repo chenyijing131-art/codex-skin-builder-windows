@@ -1,0 +1,848 @@
+:root.codex-paimon-starlight-skin {
+  color-scheme: dark !important;
+  --paimon-starlight-ink: #edf1ff;
+  --paimon-starlight-navy: #11182d;
+  --paimon-starlight-blue: #8fa8ea;
+  --paimon-starlight-lavender: #cbd5ff;
+  --paimon-starlight-peach: #d7a989;
+  --paimon-starlight-gold: #f0b37e;
+  --paimon-starlight-ivory: #151b2f;
+  --paimon-starlight-line: rgba(148, 169, 225, .30);
+  --paimon-starlight-success: #76c5ad;
+  --paimon-starlight-error: #ef8ba0;
+  --color-token-foreground: #edf1ff !important;
+  --color-token-text-primary: #edf1ff !important;
+  --color-token-text-secondary: rgba(220, 227, 252, .72) !important;
+  --color-token-text-tertiary: rgba(207, 216, 247, .58) !important;
+  --color-token-description-foreground: rgba(207, 216, 247, .62) !important;
+  --color-token-main-surface-primary: #11182a !important;
+  --color-token-side-bar-background: #0d1323 !important;
+  --color-token-bg-primary: #0d1323 !important;
+  --color-token-bg-secondary: rgba(21, 29, 50, .96) !important;
+  --color-token-bg-tertiary: rgba(27, 36, 61, .94) !important;
+  --color-token-input-background: rgba(20, 28, 49, .98) !important;
+  --color-token-input-foreground: #edf1ff !important;
+  --color-token-input-placeholder-foreground: rgba(207, 216, 247, .52) !important;
+  --color-token-dropdown-background: #151d32 !important;
+  --color-token-dropdown-foreground: #edf1ff !important;
+  --color-token-menu-background: rgba(20, 28, 49, .98) !important;
+  --color-token-editor-background: #0e1526 !important;
+  --color-token-editor-foreground: #e9edff !important;
+  --color-token-terminal-background: #0a1020 !important;
+  --color-token-terminal-foreground: #e9edff !important;
+  --color-token-border: rgba(148, 169, 225, .18) !important;
+  --color-token-border-default: rgba(148, 169, 225, .18) !important;
+  --color-token-border-light: rgba(148, 169, 225, .10) !important;
+  --color-token-border-heavy: rgba(148, 169, 225, .30) !important;
+  --color-token-input-border: rgba(148, 169, 225, .28) !important;
+  --color-token-list-hover-background: rgba(132, 157, 222, .13) !important;
+  --color-token-list-active-selection-background: rgba(132, 157, 222, .20) !important;
+  --color-token-list-active-selection-foreground: #f6f8ff !important;
+  --color-token-icon-foreground: #dce4ff !important;
+  --color-token-button-background: #8fa8ea !important;
+  --color-token-button-foreground: #0e1528 !important;
+  --color-token-on-accent: #0e1528 !important;
+  --color-token-link: #a9bbf1 !important;
+  --color-token-text-link-foreground: #a9bbf1 !important;
+  --color-token-text-link-active-foreground: #c6d2ff !important;
+  --color-token-scrollbar-slider-background: rgba(167, 184, 232, .18) !important;
+  --color-token-scrollbar-slider-hover-background: rgba(167, 184, 232, .28) !important;
+  --color-token-scrollbar-slider-active-background: rgba(167, 184, 232, .36) !important;
+}
+
+html.codex-paimon-starlight-skin body {
+  background:
+    radial-gradient(circle at 82% 3%, rgba(97, 120, 183, .30), transparent 30%),
+    radial-gradient(circle at 20% 10%, rgba(168, 108, 78, .18), transparent 32%),
+    linear-gradient(135deg, #090e1b 0%, #10172a 52%, #171f37 100%) !important;
+  color: var(--paimon-starlight-ink) !important;
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
+}
+
+html.codex-paimon-starlight-skin body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .96) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(130, 155, 219, .60) 0 1px, transparent 2px);
+  background-position: 0 0, 29px 37px;
+  background-size: 61px 61px, 79px 79px;
+}
+
+/* Bright glyphs only: the native Electron hit targets and the dark title-bar
+   background remain untouched. The slightly larger strokes sit behind the
+   native glyphs and read as a crisp Paimon-gold outline. */
+#codex-paimon-starlight-caption-icons {
+  position: fixed;
+  z-index: 2147483646;
+  top: 0;
+  right: 0;
+  width: 137px;
+  height: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+#codex-paimon-starlight-caption-icons > i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 36px;
+  color: #ffe3a8;
+  filter: drop-shadow(0 0 3px rgba(255, 224, 157, .72));
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-min::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-max::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 13px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-close {
+  color: #ff9aa7;
+  filter: drop-shadow(0 0 4px rgba(255, 125, 144, .72));
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-close::before,
+#codex-paimon-starlight-caption-icons .paimon-caption-close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-close::before {
+  transform: translateX(-50%) rotate(45deg);
+}
+
+#codex-paimon-starlight-caption-icons .paimon-caption-close::after {
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel {
+  background:
+    linear-gradient(180deg, rgba(12, 18, 34, .99), rgba(19, 27, 48, .98)) !important;
+  border: 1px solid rgba(128, 151, 211, .25) !important;
+  border-left: 0 !important;
+  border-radius: 0 22px 22px 0 !important;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, .30), inset -1px 0 rgba(180, 196, 238, .08) !important;
+  backdrop-filter: none !important;
+  color: var(--paimon-starlight-ink) !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel nav {
+  background: transparent !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button {
+  color: #d7dff9 !important;
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel [class*="text-token-foreground"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel .text-fade-truncate {
+  color: #cbd5f7 !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel [aria-current="page"] [class*="text-token-foreground"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel [aria-current="page"] .text-fade-truncate {
+  color: #f4f6ff !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button:hover {
+  background: linear-gradient(90deg, rgba(105, 132, 198, .24), rgba(173, 111, 82, .17)) !important;
+  box-shadow: inset 0 0 0 1px rgba(103, 128, 188, .20) !important;
+  transform: translateX(1px);
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="项目侧边栏选项"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="添加新项目"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label$="的项目操作"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label^="在 "][aria-label$=" 中新建任务"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="任务侧边栏选项"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="新建任务"] {
+  color: #dbe4ff !important;
+  background: rgba(119, 143, 205, .20) !important;
+  border-color: rgba(157, 178, 232, .38) !important;
+  box-shadow: inset 0 0 0 1px rgba(236, 241, 255, .08) !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="项目侧边栏选项"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="添加新项目"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label$="的项目操作"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label^="在 "][aria-label$=" 中新建任务"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="任务侧边栏选项"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="新建任务"]:hover,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[data-state="open"] {
+  color: #ffffff !important;
+  background: rgba(143, 168, 234, .36) !important;
+  border-color: rgba(196, 210, 247, .72) !important;
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="项目侧边栏选项"] svg,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="添加新项目"] svg,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label$="的项目操作"] svg,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label^="在 "][aria-label$=" 中新建任务"] svg,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="任务侧边栏选项"] svg,
+html.codex-paimon-starlight-skin aside.app-shell-left-panel button[aria-label="新建任务"] svg {
+  color: #f4f7ff !important;
+  stroke: #f4f7ff !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5));
+}
+
+html.codex-paimon-starlight-skin aside.app-shell-left-panel [class~="bg-token-list-hover-background"],
+html.codex-paimon-starlight-skin aside.app-shell-left-panel [aria-current="page"] {
+  background: linear-gradient(90deg, rgba(105, 132, 198, .30), rgba(173, 111, 82, .22)) !important;
+  border: 1px solid rgba(97, 121, 180, .28) !important;
+  box-shadow: 0 4px 16px rgba(49, 61, 101, .10) !important;
+}
+
+html.codex-paimon-starlight-skin main.main-surface {
+  background:
+    radial-gradient(circle at 86% 6%, rgba(101, 125, 191, .22), transparent 33%),
+    radial-gradient(circle at 18% 0%, rgba(173, 111, 82, .16), transparent 30%),
+    linear-gradient(180deg, #0d1425 0%, #121a2f 100%) !important;
+  border: 1px solid rgba(128, 151, 211, .25) !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 22px 0 0 0 !important;
+  box-shadow: inset 0 1px rgba(210, 220, 250, .07), -10px 0 32px rgba(0, 0, 0, .24) !important;
+  overflow: hidden !important;
+}
+
+html.codex-paimon-starlight-skin main.main-surface > header.app-header-tint {
+  background:
+    linear-gradient(90deg, rgba(13, 19, 35, .99), rgba(23, 32, 56, .96), rgba(71, 43, 42, .88)) !important;
+  border-bottom: 1px solid rgba(139, 160, 218, .22) !important;
+  backdrop-filter: none !important;
+}
+
+#codex-paimon-starlight-skin-chrome {
+  position: fixed;
+  z-index: 31;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 22px 0 0 0;
+}
+
+.paimon-starlight-brand {
+  position: absolute;
+  left: 24px;
+  top: 3px;
+  height: 40px;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  color: #edf1ff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+}
+
+#codex-paimon-starlight-skin-chrome.paimon-starlight-home-shell .paimon-starlight-brand {
+  display: flex;
+}
+
+.paimon-starlight-brand .paimon-starlight-note {
+  font-size: 24px;
+  color: #dea16f;
+  filter: drop-shadow(0 2px 5px rgba(55, 67, 111, .18));
+  animation: paimonStarlightTwinkle 1.8s ease-in-out infinite;
+}
+
+.paimon-starlight-brand b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.paimon-starlight-brand small {
+  display: block;
+  margin-top: 1px;
+  color: #9eadd6;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.paimon-starlight-signature {
+  position: absolute;
+  right: 76px;
+  top: 6px;
+  display: none;
+  align-items: center;
+  padding: 0 5px 5px 19px;
+  font: 750 16px/1.35 "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+  letter-spacing: .035em;
+  color: #f6f8ff;
+  -webkit-text-fill-color: #f6f8ff;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .92);
+  white-space: nowrap;
+  transform: none;
+}
+
+.paimon-starlight-signature::before,
+.paimon-starlight-signature::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.paimon-starlight-signature::before {
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #a9c2ff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 5px rgba(130, 165, 255, .70), inset 0 0 3px rgba(255, 255, 255, .38);
+}
+
+.paimon-starlight-signature::after {
+  left: 19px;
+  right: 5px;
+  bottom: 1px;
+  height: 1px;
+  background: linear-gradient(90deg, #f0b37e 0%, #91acef 46%, rgba(145, 172, 239, 0) 100%);
+  box-shadow: 0 0 4px rgba(145, 172, 239, .36);
+}
+
+#codex-paimon-starlight-skin-chrome.paimon-starlight-home-shell .paimon-starlight-signature {
+  display: flex;
+}
+
+.paimon-starlight-sparkles {
+  position: absolute;
+  inset: 48px 0 0;
+  opacity: .92;
+  overflow: hidden;
+}
+
+.paimon-starlight-sparkles i {
+  position: absolute;
+  top: -32px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #ffffff 0 16%, #fff0af 28%, #b6caff 72%, #7892d2 100%);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 9px rgba(255, 244, 185, .96)) drop-shadow(0 0 18px rgba(150, 177, 239, .72));
+  animation: paimonStarlightDrift 6.4s linear infinite;
+}
+
+.paimon-starlight-sparkles i:nth-child(1) { left: 10%; animation-delay: -1.3s; }
+.paimon-starlight-sparkles i:nth-child(2) { left: 29%; animation-delay: -4.8s; animation-duration: 7.2s; transform: scale(.68); }
+.paimon-starlight-sparkles i:nth-child(3) { left: 55%; animation-delay: -2.4s; animation-duration: 8.1s; }
+.paimon-starlight-sparkles i:nth-child(4) { left: 74%; animation-delay: -.7s; transform: scale(.82); }
+.paimon-starlight-sparkles i:nth-child(5) { left: 91%; animation-delay: -5.5s; animation-duration: 7.5s; }
+.paimon-starlight-sparkles i:nth-child(6) { left: 64%; animation-delay: -6.1s; animation-duration: 9s; transform: scale(.58); }
+.paimon-starlight-sparkles i:nth-child(7) { left: 18%; animation-delay: -2.1s; animation-duration: 7s; transform: scale(1.18); }
+.paimon-starlight-sparkles i:nth-child(8) { left: 43%; animation-delay: -3.6s; animation-duration: 8.4s; transform: scale(.78); }
+.paimon-starlight-sparkles i:nth-child(9) { left: 82%; animation-delay: -1.2s; animation-duration: 6.9s; transform: scale(1.32); }
+.paimon-starlight-sparkles i:nth-child(10) { left: 96%; animation-delay: -4.4s; animation-duration: 8.8s; transform: scale(.92); }
+
+.paimon-starlight-orbit {
+  position: absolute;
+  right: 20px;
+  bottom: 84px;
+  width: 96px;
+  height: 96px;
+  display: none;
+  border: 1px solid rgba(122, 146, 204, .48);
+  border-radius: 50%;
+  box-shadow: inset 0 0 24px rgba(193, 207, 239, .54), 0 8px 22px rgba(52, 65, 109, .12);
+  animation: paimonStarlightOrbit 9s linear infinite;
+}
+
+.paimon-starlight-orbit::before,
+.paimon-starlight-orbit::after {
+  content: "✦";
+  position: absolute;
+  color: #dea16f;
+  font-size: 20px;
+  text-shadow: 0 0 10px white;
+}
+
+.paimon-starlight-orbit::before { left: 3px; top: 12px; }
+.paimon-starlight-orbit::after { right: 5px; bottom: 10px; color: #8299cf; font-size: 15px; }
+
+#codex-paimon-starlight-skin-chrome.paimon-starlight-home-shell .paimon-starlight-orbit {
+  display: block;
+}
+
+.paimon-starlight-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(108, 133, 190, .30);
+  border-radius: 999px;
+  background: rgba(22, 30, 52, .88);
+  color: #dbe3ff;
+  font-size: 13px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 6px rgba(55, 67, 111, .14));
+  animation: paimonStarlightBadge 2.2s ease-in-out infinite;
+}
+
+#codex-paimon-starlight-skin-chrome.paimon-starlight-home-shell .paimon-starlight-ribbon {
+  display: flex;
+}
+
+.paimon-starlight-ribbon span {
+  color: #dc9f6c;
+}
+
+@keyframes paimonStarlightDrift {
+  0% { translate: 0 -28px; rotate: 0deg; scale: .68; opacity: 0; }
+  12% { opacity: 1; scale: 1.46; }
+  42% { scale: .94; }
+  70% { scale: 1.28; opacity: .98; }
+  88% { opacity: .82; scale: 1.04; }
+  100% { translate: 20px calc(100vh - 88px); rotate: 220deg; scale: .72; opacity: 0; }
+}
+
+@keyframes paimonStarlightTwinkle {
+  0%, 100% { transform: scale(.9) rotate(-8deg); opacity: .75; }
+  50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+}
+
+@keyframes paimonStarlightOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes paimonStarlightBadge {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+@keyframes paimonStarlightFloat {
+  0%, 100% { transform: translateY(0) rotate(-.3deg); }
+  50% { transform: translateY(-7px) rotate(.35deg); }
+}
+
+html.codex-paimon-starlight-skin [role="main"] {
+  background: transparent !important;
+  scrollbar-color: rgba(105, 130, 189, .46) transparent;
+}
+
+html.codex-paimon-starlight-skin .paimon-starlight-home {
+  --thread-content-max-width: min(950px, calc(100cqw - 44px)) !important;
+  overflow-x: hidden !important;
+}
+
+.paimon-starlight-home > div:first-child {
+  padding-top: 15px !important;
+  min-height: 100% !important;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child {
+  flex: 0 0 390px !important;
+  min-height: 390px !important;
+  align-items: flex-start !important;
+  padding-bottom: 0 !important;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child {
+  position: relative !important;
+  isolation: isolate;
+  width: calc(100% - 44px) !important;
+  max-width: none !important;
+  height: 390px !important;
+  min-height: 390px !important;
+  flex: 0 1 auto !important;
+  padding: 0 !important;
+  border: 2px solid rgba(128, 151, 205, .66) !important;
+  border-radius: 26px !important;
+  overflow: visible !important;
+  background-image:
+    linear-gradient(90deg, rgba(17, 24, 46, .08), rgba(17, 24, 46, .02)),
+    var(--paimon-starlight-art) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-color: #18203a !important;
+  box-shadow: 0 14px 36px rgba(51, 64, 105, .16), inset 0 0 0 4px rgba(255, 255, 255, .26) !important;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 52%;
+  border-radius: 24px 0 0 24px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 20, 40, .99) 0%, rgba(25, 34, 63, .96) 54%, rgba(37, 49, 87, .72) 76%, transparent 100%);
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -42px;
+  right: 72px;
+  width: 355px;
+  height: 442px;
+  pointer-events: none;
+  background: var(--paimon-starlight-cutout) center / contain no-repeat;
+  filter: drop-shadow(0 15px 20px rgba(19, 27, 52, .34)) drop-shadow(0 0 2px rgba(255, 245, 222, .92));
+  transform-origin: 50% 58%;
+  animation: paimonStarlightFloat 4.8s ease-in-out infinite;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child > div:first-child {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 68px 0 0 38px;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
+  width: 55% !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+}
+
+.paimon-starlight-home [data-testid="home-icon"] {
+  display: none !important;
+}
+
+.paimon-starlight-home [data-feature="game-source"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  max-width: 100% !important;
+  color: white !important;
+  font-size: clamp(20px, 1.8vw, 27px) !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  text-align: left !important;
+  text-shadow: 0 2px 12px rgba(27, 34, 65, .42), 0 1px 0 rgba(255, 255, 255, .18);
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  white-space: nowrap !important;
+}
+
+.paimon-starlight-home [data-feature="game-source"]::after {
+  content: "星光已经点亮，派蒙陪你把今天的任务完成 ✦";
+  display: block;
+  margin-top: 13px;
+  color: rgba(242, 245, 255, .96);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.paimon-starlight-home [data-feature="game-source"] button {
+  margin: 0 5px;
+  padding: 2px 9px 3px;
+  border: 1px solid rgba(221, 229, 252, .74);
+  border-radius: 999px;
+  background: rgba(210, 221, 248, .18);
+  color: #f3f6ff !important;
+  text-decoration-color: rgba(233, 239, 255, .76) !important;
+  text-underline-offset: 5px;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, .10);
+}
+
+.paimon-starlight-home [data-feature="game-source"] button::before {
+  content: "选择旅程 · ";
+  font-size: .48em;
+  font-weight: 600;
+  vertical-align: middle;
+  opacity: .88;
+}
+
+.paimon-starlight-home > div:first-child > div:first-child > div:first-child > div:nth-child(2) {
+  left: 16px !important;
+  right: 16px !important;
+  top: auto !important;
+  bottom: 14px !important;
+  z-index: 4 !important;
+  margin-top: 0 !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions > div,
+.paimon-starlight-home .group\/home-suggestions > div > div {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions > div > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button {
+  position: relative !important;
+  display: grid !important;
+  grid-template-rows: 48px 42px !important;
+  row-gap: 12px !important;
+  min-height: 146px !important;
+  height: 146px !important;
+  padding: 17px 13px 15px !important;
+  align-items: center !important;
+  align-content: center !important;
+  justify-items: center !important;
+  text-align: center !important;
+  border: 1px solid rgba(225, 234, 255, .82) !important;
+  border-radius: 23px !important;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .38), transparent 42%),
+    linear-gradient(145deg, rgba(241, 246, 255, .44), rgba(184, 202, 239, .28)) !important;
+  color: #1d2949 !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  box-shadow: 0 10px 22px rgba(8, 13, 28, .20), inset 0 0 0 2px rgba(255, 255, 255, .62) !important;
+  backdrop-filter: blur(2px) saturate(1.04) !important;
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button:hover {
+  transform: translateY(-4px) !important;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .52), transparent 42%),
+    linear-gradient(145deg, rgba(247, 250, 255, .58), rgba(202, 216, 247, .40)) !important;
+  box-shadow: 0 13px 27px rgba(55, 67, 111, .22), 0 0 0 2px rgba(240, 179, 126, .26) !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button > span:first-child > span:first-child {
+  position: relative !important;
+  width: 38px;
+  height: 38px;
+  display: grid !important;
+  place-items: center;
+  margin: 0 !important;
+  border-radius: 50%;
+  color: white !important;
+  background: linear-gradient(145deg, #9aaddc, #657fbd);
+  box-shadow: 0 0 0 7px rgba(218, 226, 248, .68), 0 5px 12px rgba(54, 67, 110, .20);
+}
+
+.paimon-starlight-home .group\/home-suggestions button svg {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 21px !important;
+  height: 21px !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  color: white !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button > span:first-child {
+  grid-row: 1 !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button > span:last-child {
+  grid-row: 2 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin-top: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  text-align: center !important;
+  color: #1d2949 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .54) !important;
+  padding: 4px 10px !important;
+  border-radius: 12px !important;
+  background: rgba(247, 250, 255, .54) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .46) !important;
+}
+
+.paimon-starlight-home .group\/home-suggestions button > span:last-child,
+.paimon-starlight-home .group\/home-suggestions button > span:last-child * {
+  color: #17213e !important;
+  -webkit-text-fill-color: #17213e !important;
+}
+
+html.codex-paimon-starlight-skin main.main-surface button[aria-label*="关闭"],
+html.codex-paimon-starlight-skin main.main-surface button[title*="关闭"],
+html.codex-paimon-starlight-skin main.main-surface button[aria-label*="close" i],
+html.codex-paimon-starlight-skin main.main-surface button[title*="close" i] {
+  color: #f5f7ff !important;
+  opacity: 1 !important;
+  background: rgba(126, 151, 213, .26) !important;
+  border-color: rgba(192, 208, 247, .58) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10) !important;
+}
+
+html.codex-paimon-starlight-skin main.main-surface button[aria-label*="关闭"] svg,
+html.codex-paimon-starlight-skin main.main-surface button[title*="关闭"] svg,
+html.codex-paimon-starlight-skin main.main-surface button[aria-label*="close" i] svg,
+html.codex-paimon-starlight-skin main.main-surface button[title*="close" i] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html.codex-paimon-starlight-skin .composer-surface-chrome {
+  border: 2px solid rgba(112, 137, 196, .50) !important;
+  border-radius: 25px !important;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(114, 138, 201, .15), transparent 27%),
+    linear-gradient(145deg, rgba(25, 34, 58, .99), rgba(14, 21, 38, .98)) !important;
+  box-shadow: 0 10px 25px rgba(52, 64, 105, .13), inset 0 0 0 4px rgba(255, 255, 255, .48) !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+}
+
+html.codex-paimon-starlight-skin .composer-surface-chrome::before {
+  content: "✦";
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  z-index: 20;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(145deg, #e9b184, #718bca);
+  box-shadow: 0 4px 12px rgba(53, 65, 107, .20);
+  font-size: 13px;
+}
+
+.paimon-starlight-home div:has(> .horizontal-scroll-fade-mask .group\/project-selector) {
+  position: relative;
+  padding-top: 28px !important;
+  border: 1px solid rgba(112, 137, 196, .38);
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(24, 33, 57, .98), rgba(14, 21, 39, .96)) !important;
+}
+
+.paimon-starlight-home div:has(> .horizontal-scroll-fade-mask .group\/project-selector)::before {
+  content: "✦ 今天从哪段旅程出发？";
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  z-index: 2;
+  color: #b8c5ed;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+  white-space: nowrap;
+}
+
+.paimon-starlight-home .group\/project-selector > button {
+  border-color: rgba(104, 129, 187, .32) !important;
+  background: linear-gradient(135deg, rgba(32, 42, 69, .98), rgba(63, 42, 42, .90)) !important;
+  color: #e0e6ff !important;
+  box-shadow: 0 3px 10px rgba(53, 65, 107, .10) !important;
+}
+
+html.codex-paimon-starlight-skin .ProseMirror {
+  color: #edf1ff !important;
+  caret-color: #7089c7 !important;
+}
+
+html.codex-paimon-starlight-skin button[class~="bg-token-foreground"] {
+  background: linear-gradient(145deg, #839bd2, #516cae) !important;
+  color: white !important;
+  box-shadow: 0 5px 12px rgba(49, 61, 102, .22) !important;
+}
+
+html.codex-paimon-starlight-skin article,
+html.codex-paimon-starlight-skin [data-message-author-role] {
+  border-radius: 20px;
+}
+
+@media (max-width: 1120px) {
+  .paimon-starlight-orbit { display: none !important; }
+  .paimon-starlight-home { --thread-content-max-width: min(860px, calc(100cqw - 30px)) !important; }
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child { width: calc(100% - 28px) !important; }
+}
+
+@media (max-width: 900px) {
+  .paimon-starlight-signature { display: none !important; }
+  .paimon-starlight-brand { left: 15px; }
+  .paimon-starlight-brand b { font-size: 13px; }
+  .paimon-starlight-home > div:first-child > div:first-child { flex-basis: 354px !important; min-height: 354px !important; }
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child {
+    height: 354px !important;
+    min-height: 354px !important;
+    background-size: 100% 100%, cover !important;
+    background-position: center, center !important;
+  }
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child::after {
+    top: -31px;
+    right: 22px;
+    width: 307px;
+    height: 382px;
+  }
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child > div:first-child { padding: 54px 0 0 26px; }
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child { width: 54% !important; }
+  .paimon-starlight-home [data-feature="game-source"] { font-size: 18px !important; }
+  .paimon-starlight-home [data-feature="game-source"] { white-space: normal !important; }
+  .paimon-starlight-home [data-feature="game-source"]::after { font-size: 12px; margin-top: 10px; }
+  .paimon-starlight-home .group\/home-suggestions button { min-height: 128px !important; height: 128px !important; font-size: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paimon-starlight-sparkles i,
+  .paimon-starlight-brand .paimon-starlight-note,
+  .paimon-starlight-home > div:first-child > div:first-child > div:first-child::after,
+  .paimon-starlight-orbit,
+  .paimon-starlight-ribbon {
+    animation: none !important;
+  }
+}

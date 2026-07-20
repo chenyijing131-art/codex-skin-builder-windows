@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "codex-paimon-starlight-skin",
+  "name": "Codex 派蒙星愿主题",
+  "version": "1.8.8",
+  "author": "Codex",
+  "description": "Windows 版派蒙与星愿天穹工作台主题，保留 Codex 原生交互与可恢复安装。",
+  "platforms": [
+    "windows"
+  ],
+  "preview": "assets/paimon-starlight-source.png",
+  "animatedHero": "assets/paimon-starlight-hero.webp",
+  "scripts": {
+    "install": "scripts/install-paimon-starlight-skin.ps1",
+    "activate": "scripts/start-paimon-starlight-skin.ps1",
+    "deactivate": "scripts/restore-paimon-starlight-skin.ps1",
+    "verify": "scripts/verify-paimon-starlight-skin.ps1"
+  },
+  "requirements": {
+    "powershell": ">=5.1",
+    "node": ">=18",
+    "codexPackageFamily": "OpenAI.Codex_2p2nqsd0c76g0",
+    "codexExecutable": "ChatGPT.exe",
+    "defaultPort": 9347
+  }
+}

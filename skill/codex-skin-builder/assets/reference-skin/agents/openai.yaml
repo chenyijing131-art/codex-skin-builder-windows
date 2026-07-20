@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 派蒙星愿主题"
+  short_description: "Windows 派蒙星愿主题，保留 Codex 原生交互与可恢复安装。"
+  default_prompt: "Use $codex-paimon-starlight-skin to install, activate, verify, or restore this Codex skin."

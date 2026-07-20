@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Windows 皮肤构建器"
+  short_description: "从参考图构建、热更新并打包可恢复的 Windows Codex 皮肤"
+  default_prompt: "Use $codex-skin-builder to turn my reference image and visual brief into a packaged Windows Codex skin."
