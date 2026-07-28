@@ -2,14 +2,31 @@
 param(
   [ValidateRange(1024, 65535)][int]$Port = 9347,
   [switch]$Uninstall,
-  [switch]$RestoreBaseTheme
+  [switch]$RestoreBaseTheme,
+  [switch]$Confirm
 )
 
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "lib.ps1")
 
 Assert-SkinPort $Port
+if ($Confirm) {
+  Add-Type -AssemblyName PresentationFramework
+  $choice = [System.Windows.MessageBox]::Show(
+    "此操作会关闭派蒙皮肤，并停用自动守护。是否继续？",
+    "关闭派蒙星愿主题",
+    [System.Windows.MessageBoxButton]::YesNo,
+    [System.Windows.MessageBoxImage]::Warning
+  )
+  if ($choice -ne [System.Windows.MessageBoxResult]::Yes) {
+    exit 0
+  }
+}
 $node = Find-SkinNode
+$removeGuardian = Join-Path $script:SkinScriptDir "remove-guardian.ps1"
+if (Test-Path -LiteralPath $removeGuardian -PathType Leaf) {
+  & (Get-WindowsPowerShellPath) -NoProfile -ExecutionPolicy Bypass -File $removeGuardian
+}
 $statePath = Join-Path $script:SkinStateRoot "state.json"
 $state = Read-SkinJson $statePath
 if ($state -and $state.port) {
@@ -37,7 +54,9 @@ if ($RestoreBaseTheme) {
 if ($Uninstall) {
   @(
     (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName.lnk"),
-    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName - Restore.lnk")
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName - Restore.lnk"),
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName（启动／修复）.lnk"),
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName（关闭并恢复原版）.lnk")
   ) | ForEach-Object {
     if (Test-Path -LiteralPath $_ -PathType Leaf) {
       Remove-Item -LiteralPath $_ -Force

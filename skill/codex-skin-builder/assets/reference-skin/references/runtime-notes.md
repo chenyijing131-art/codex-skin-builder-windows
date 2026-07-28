@@ -7,8 +7,12 @@
 - Stable `prod` builds disable the main-window DevTools menu, so console injection is not a supported activation path.
 - Activation requires explicit `-RestartExisting`. Microsoft Store/MSIX installations are relaunched with `IApplicationActivationManager` and the manifest-derived AUMID; directly executing the protected binary can fail with Access Denied.
 - The renderer injector is idempotent and survives route changes and renderer reloads while its watcher is running.
+- Normal Codex launches do not inherit Electron CDP arguments. The optional guardian records explicit restart consent, starts at user logon through the current user's Run key, and repairs only an already-running unprotected Codex instance after a grace period. It never auto-opens a user-closed Codex instance.
 - Runtime state is stored under `%LOCALAPPDATA%\CodexSkin\codex-paimon-starlight-skin` by default.
 - Restore removes injected DOM/CSS; `-RestoreBaseTheme` restores only the owned desktop appearance keys; `-Uninstall` removes the two theme shortcuts and the installed skill directory.
+- Restore also disables and removes the guardian Run entry before removing injected DOM/CSS.
+- The desktop launcher names are explicit: `（启动／修复）` activates the theme, while `（关闭并恢复原版）` shows a confirmation before disabling the guardian and removing the theme. Legacy ambiguous `Restore` shortcuts are removed during install.
+- Activation locks record their owning PowerShell PID and start time. Locks older than two minutes without a matching owner are treated as stale and removed automatically.
 - Node.js 18+ is resolved from an explicit override, `PATH`, or Codex's bundled workspace runtime cache.
 
 ## Overrides

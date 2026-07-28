@@ -3,6 +3,7 @@ param(
   [ValidateRange(1024, 65535)][int]$Port = 9347,
   [switch]$NoShortcuts,
   [switch]$NoCopy,
+  [switch]$EnableGuardian,
   [string]$AppPath = ""
 )
 
@@ -40,9 +41,11 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $powerShell = Get-WindowsPowerShellPath
+$startShortcutName = "$script:SkinDisplayName（启动／修复）"
+$restoreShortcutName = "$script:SkinDisplayName（关闭并恢复原版）"
 $shortcutNames = @(
-  "$script:SkinDisplayName.lnk",
-  "$script:SkinDisplayName - Restore.lnk"
+  "$startShortcutName.lnk",
+  "$restoreShortcutName.lnk"
 )
 
 function New-SkinShortcut {
@@ -67,8 +70,23 @@ function New-SkinShortcut {
 }
 
 if (-not $NoShortcuts) {
-  New-SkinShortcut -Name $script:SkinDisplayName -ScriptPath (Join-Path $activeRoot "scripts\start-paimon-starlight-skin.ps1") -ExtraArguments "-Port $Port -RestartExisting"
-  New-SkinShortcut -Name "$script:SkinDisplayName - Restore" -ScriptPath (Join-Path $activeRoot "scripts\restore-paimon-starlight-skin.ps1") -ExtraArguments "-Port $Port"
+  @(
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName.lnk"),
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName - Restore.lnk")
+  ) | ForEach-Object {
+    if (Test-Path -LiteralPath $_ -PathType Leaf) {
+      Remove-Item -LiteralPath $_ -Force
+    }
+  }
+  New-SkinShortcut -Name $startShortcutName -ScriptPath (Join-Path $activeRoot "scripts\start-paimon-starlight-skin.ps1") -ExtraArguments "-Port $Port -RestartExisting"
+  New-SkinShortcut -Name $restoreShortcutName -ScriptPath (Join-Path $activeRoot "scripts\restore-paimon-starlight-skin.ps1") -ExtraArguments "-Port $Port -Confirm"
+}
+
+if ($EnableGuardian) {
+  & $powerShell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $activeRoot "scripts\install-guardian.ps1") -Port $Port -AllowRestart
+  if ($LASTEXITCODE -ne 0) {
+    Throw-SkinError "安装主题守护器失败。"
+  }
 }
 
 $installMetadata = [ordered]@{
@@ -84,5 +102,5 @@ $installMetadata | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path
 
 Write-Host ""
 Write-Host "安装完成。"
-Write-Host "请保存当前工作后，双击桌面的“$script:SkinDisplayName”启用主题。"
+Write-Host "请保存当前工作后，双击桌面的“$startShortcutName”启用或修复主题。"
 Write-Host "商店版会通过 AUMID 激活器重启一次 Codex，并仅在 127.0.0.1:$Port 开放本机调试端口。"

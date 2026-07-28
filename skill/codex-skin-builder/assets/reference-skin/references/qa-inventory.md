@@ -11,3 +11,5 @@
 - Isolated restore removes both shortcuts, restores owned config keys, preserves unrelated post-install settings, and deletes only the validated test install root.
 - The ZIP contains one top-level directory and no creator-machine absolute paths.
 - Live app restart, injection, reload, and screenshot validation run only with explicit user authorization.
+- Guardian installation requires explicit `-AllowRestart`, uses only the current user's Run key, waits through a launch grace period, does not auto-open a closed Codex instance, and is removed by restore.
+- The close/restore desktop shortcut requires confirmation, ambiguous legacy shortcut names are removed, and stale activation locks are reclaimed only when no matching owner process exists.

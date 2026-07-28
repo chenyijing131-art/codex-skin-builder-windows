@@ -24,6 +24,7 @@ $stdoutPath = Join-Path $script:SkinStateRoot "injector.log"
 $stderrPath = Join-Path $script:SkinStateRoot "injector-error.log"
 $activationLog = Join-Path $script:SkinStateRoot "activation.log"
 $lockPath = Join-Path $script:SkinStateRoot "start.lock"
+$lockOwnerPath = Join-Path $lockPath "owner.json"
 New-Item -ItemType Directory -Path $script:SkinStateRoot -Force | Out-Null
 
 function Write-ActivationLog {
@@ -34,8 +35,46 @@ function Write-ActivationLog {
 
 Write-ActivationLog "Activation requested. Port=$Port RestartExisting=$RestartExisting AppPath=$app AppUserModelId=$appUserModelId"
 
+function Test-ActiveStartLock {
+  if (-not (Test-Path -LiteralPath $lockPath -PathType Container)) {
+    return $false
+  }
+  $owner = Read-SkinJson $lockOwnerPath
+  if ($owner -and $owner.pid -and $owner.powerShellPath) {
+    $ownerProcess = Get-Process -Id ([int]$owner.pid) -ErrorAction SilentlyContinue
+    if ($ownerProcess) {
+      try {
+        $sameExecutable = Test-SamePath $ownerProcess.Path ([string]$owner.powerShellPath)
+        $sameStart = $true
+        if ($owner.startedAt) {
+          $expectedStart = [DateTime]::Parse([string]$owner.startedAt).ToUniversalTime()
+          $sameStart = [Math]::Abs(($ownerProcess.StartTime.ToUniversalTime() - $expectedStart).TotalSeconds) -le 3
+        }
+        if ($sameExecutable -and $sameStart) {
+          return $true
+        }
+      } catch {}
+    }
+  }
+  $lockAgeSeconds = ([DateTime]::UtcNow - (Get-Item -LiteralPath $lockPath).LastWriteTimeUtc).TotalSeconds
+  if ($lockAgeSeconds -lt 120) {
+    return $true
+  }
+  Remove-Item -LiteralPath $lockPath -Recurse -Force -ErrorAction Stop
+  Write-ActivationLog "Removed stale activation lock. AgeSeconds=$([Math]::Round($lockAgeSeconds))"
+  return $false
+}
+
+if (Test-ActiveStartLock) {
+  Throw-SkinError "另一个启动流程正在运行；请稍后重试。"
+}
 try {
   New-Item -ItemType Directory -Path $lockPath -ErrorAction Stop | Out-Null
+  [ordered]@{
+    pid = $PID
+    startedAt = (Get-Process -Id $PID).StartTime.ToUniversalTime().ToString("o")
+    powerShellPath = Get-WindowsPowerShellPath
+  } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $lockOwnerPath -Encoding UTF8
 } catch {
   Throw-SkinError "另一个启动流程正在运行；请稍后重试。"
 }
@@ -134,6 +173,9 @@ try {
   throw
 } finally {
   if (Test-Path -LiteralPath $lockPath -PathType Container) {
-    Remove-Item -LiteralPath $lockPath -Force -ErrorAction SilentlyContinue
+    $lockOwner = Read-SkinJson $lockOwnerPath
+    if ($lockOwner -and [int]$lockOwner.pid -eq $PID) {
+      Remove-Item -LiteralPath $lockPath -Recurse -Force -ErrorAction SilentlyContinue
+    }
   }
 }
