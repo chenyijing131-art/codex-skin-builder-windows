@@ -12,6 +12,7 @@
 - Restore removes injected DOM/CSS; `-RestoreBaseTheme` restores only the owned desktop appearance keys; `-Uninstall` removes the two theme shortcuts and the installed skill directory.
 - Restore also disables and removes the guardian Run entry before removing injected DOM/CSS.
 - The desktop launcher names are explicit: `（启动／修复）` activates the theme, while `（关闭并恢复原版）` shows a confirmation before disabling the guardian and removing the theme. Legacy ambiguous `Restore` shortcuts are removed during install.
+- The start/repair shortcut targets a locally compiled, short-lived C# launcher instead of a hidden PowerShell `.lnk`. The launcher uses the checked-in `launcher.cs`, starts the local PowerShell workflow with `RemoteSigned`, and exits immediately; it is also registered in the current user's Start menu so the user can approve taskbar pinning through Windows.
 - Activation locks record their owning PowerShell PID and start time. Locks older than two minutes without a matching owner are treated as stale and removed automatically.
 - Node.js 18+ is resolved from an explicit override, `PATH`, or Codex's bundled workspace runtime cache.
 

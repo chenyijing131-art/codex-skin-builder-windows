@@ -56,7 +56,8 @@ if ($Uninstall) {
     (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName.lnk"),
     (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName - Restore.lnk"),
     (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName（启动／修复）.lnk"),
-    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName（关闭并恢复原版）.lnk")
+    (Join-Path $script:SkinDesktopDir "$script:SkinDisplayName（关闭并恢复原版）.lnk"),
+    (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs)) "$script:SkinDisplayName.lnk")
   ) | ForEach-Object {
     if (Test-Path -LiteralPath $_ -PathType Leaf) {
       Remove-Item -LiteralPath $_ -Force
