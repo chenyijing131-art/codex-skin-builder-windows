@@ -166,6 +166,10 @@ try {
   if (-not $verified) {
     Throw-SkinError "皮肤注入器已启动，但自动验证失败。请查看：$stderrPath"
   }
+  if ($appUserModelId) {
+    $foregroundProcessId = Start-CodexPackagedApp -AppUserModelId $appUserModelId -Arguments ""
+    Write-ActivationLog "Foreground activation requested via AUMID. ProcessId=$foregroundProcessId"
+  }
   Write-Host "$script:SkinDisplayName 已在端口 $Port 生效。"
   Write-ActivationLog "Activation and verification succeeded."
 } catch {

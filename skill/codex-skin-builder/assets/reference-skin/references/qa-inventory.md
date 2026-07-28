@@ -13,4 +13,4 @@
 - Live app restart, injection, reload, and screenshot validation run only with explicit user authorization.
 - Guardian installation requires explicit `-AllowRestart`, uses only the current user's Run key, waits through a launch grace period, does not auto-open a closed Codex instance, and is removed by restore.
 - The close/restore desktop shortcut requires confirmation, ambiguous legacy shortcut names are removed, and stale activation locks are reclaimed only when no matching owner process exists.
-- The native start launcher compiles from readable C# source, the start/repair shortcut no longer targets hidden PowerShell directly, the Start menu entry is created, and uninstall removes that entry.
+- The native start launcher compiles from readable C# source, serializes repeated clicks, the start/repair shortcut no longer targets hidden PowerShell directly, successful verification reactivates the packaged AUMID for foreground focus, the Start menu entry is created, and uninstall removes that entry.

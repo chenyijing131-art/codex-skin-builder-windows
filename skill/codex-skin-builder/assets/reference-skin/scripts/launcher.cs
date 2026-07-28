@@ -2,21 +2,26 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading;
 
 internal static class Program
 {
-    private const int SwRestore = 9;
-
-    [DllImport("user32.dll")]
-    private static extern bool SetForegroundWindow(IntPtr windowHandle);
-
-    [DllImport("user32.dll")]
-    private static extern bool ShowWindowAsync(IntPtr windowHandle, int command);
-
     [STAThread]
     private static int Main(string[] args)
+    {
+        bool ownsLaunch;
+        using (var launchMutex = new Mutex(true, @"Local\CodexPaimonStarlightLauncher", out ownsLaunch))
+        {
+            if (!ownsLaunch)
+            {
+                return 0;
+            }
+
+            return Run(args);
+        }
+    }
+
+    private static int Run(string[] args)
     {
         try
         {
@@ -52,14 +57,9 @@ internal static class Program
                 throw new InvalidOperationException("The Paimon Starlight start process could not be created.");
             }
 
-            process.WaitForExit(60000);
-            int exitCode = process.HasExited ? process.ExitCode : 0;
+            process.WaitForExit();
+            int exitCode = process.ExitCode;
             process.Dispose();
-
-            if (!ActivateCodexWindow(15000))
-            {
-                throw new InvalidOperationException("Codex was prepared, but its window could not be brought to the foreground.");
-            }
 
             if (exitCode != 0)
             {
@@ -95,40 +95,5 @@ internal static class Program
         }
 
         return "\"" + value.Replace("\"", "\\\"") + "\"";
-    }
-
-    private static bool ActivateCodexWindow(int timeoutMilliseconds)
-    {
-        Stopwatch stopwatch = Stopwatch.StartNew();
-        do
-        {
-            foreach (Process process in Process.GetProcessesByName("ChatGPT"))
-            {
-                try
-                {
-                    process.Refresh();
-                    IntPtr windowHandle = process.MainWindowHandle;
-                    if (windowHandle == IntPtr.Zero)
-                    {
-                        continue;
-                    }
-
-                    ShowWindowAsync(windowHandle, SwRestore);
-                    if (SetForegroundWindow(windowHandle))
-                    {
-                        return true;
-                    }
-                }
-                finally
-                {
-                    process.Dispose();
-                }
-            }
-
-            Thread.Sleep(250);
-        }
-        while (stopwatch.ElapsedMilliseconds < timeoutMilliseconds);
-
-        return false;
     }
 }

@@ -243,7 +243,7 @@ namespace CodexSkin {
 function Start-CodexPackagedApp {
   param(
     [Parameter(Mandatory = $true)][string]$AppUserModelId,
-    [Parameter(Mandatory = $true)][string]$Arguments
+    [Parameter(Mandatory = $true)][AllowEmptyString()][string]$Arguments
   )
   Initialize-CodexPackagedActivator
   $activatedProcessId = [CodexSkin.ApplicationActivation]::Activate($AppUserModelId, $Arguments)
